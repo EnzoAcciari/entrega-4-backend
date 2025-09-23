@@ -1,94 +1,125 @@
-# Entrega 2 - Sprint2 - Backend em Java com Spring Boot e H2
+# Desafio Digital Twin – Entrega 3 - Backend Java + Spring Boot
 
-## 👨‍💻 Informações dos Integrantes
-- Nome: Enzo Rodrigues Acciari  
-  RM: 550262
-- Nome: João Felipe Tebaldi 
-  RM: 99333  
-- Nome: Júlio Antunes de Lima   
-  RM: 551788
-- Nome: Matheus Macedo de Sá
-  RM: 552133
+## 👥 Integrantes do Grupo
+- **Enzo Rodrigues Acciari** — RM550262  
+- **João Felipe Tebaldi** — RM99333  
+- **Júlio Antunes de Lima** — RM551788  
+- **Matheus Macedo de Sá** — RM552133  
+
+---
 
 ## 🧾 Descrição
-Backend RESTful para leitura de sensores, com persistência em banco de dados H2 (modo file). Fornece endpoints para criar e consultar leituras, que podem ser consumidos pelo app frontend.
+
+Backend RESTful desenvolvido em **Spring Boot** com persistência de dados em banco **H2 (modo arquivo)**.  
+Este backend é responsável por armazenar e fornecer leituras de sensores e está totalmente integrado ao app **React Native** do frontend.
 
 ---
 
-## 🚀 Como executar
+## ⚙️ Tecnologias Utilizadas
 
-### Pré-requisitos:
 - Java 17+
-- Maven
+- Spring Boot
+- Spring Web
+- Spring Data JPA
+- H2 Database (modo file)
+- CORS habilitado
 
 ---
 
-### Comando para rodar:
+## 🚀 Como Executar o Backend
+
+### 1. Pré-requisitos
+- Java 17 ou superior
+- Maven instalado
+
+### 2. Rodar o projeto
 ```bash
 ./mvnw spring-boot:run
-
 ```
+
+O backend estará disponível em:  
+📡 `http://localhost:8080`
 
 ---
 
-### 📁 Estrutura do Banco de Dados:
-Banco: H2 (modo arquivo)
+## 💾 Banco de Dados
 
-Localização do arquivo:
-```bash
-./data/readings.mv.db
-
-```
+- Tipo: **H2 (modo arquivo)**
+- Localização:  
+  `./data/readings.mv.db`
 
 ---
 
-### 🔌 Endpoints disponíveis:
+## 🔌 Endpoints Disponíveis
 
-### Criar nova leitura:
+### ✅ Criar nova leitura
 **POST** `/api/readings`
 
-**Exemplo de requisição:**
+**Exemplo JSON:**
 ```json
 {
   "sensorId": "sensor-01",
   "readingValue": 25.7,
-  "timestamp": "2025-06-02T18:45:00"
+  "timestamp": "2025-09-25T14:00:00"
 }
-
 ```
+
 ---
 
-### Listar todas as leituras:
+### 📥 Listar todas as leituras
 **GET** `/api/readings`
 
-### Listar leituras por sensorId:
+---
+
+### 📥 Listar por sensor específico
 **GET** `/api/readings/{sensorId}`
 
 ---
 
-### 🧪 Testes com curl:
+## 🔄 Testes com `curl`
 
-#### POST
+### Criar leitura
 ```bash
 curl -X POST http://localhost:8080/api/readings \
 -H "Content-Type: application/json" \
--d "{\"sensorId\":\"sensor-01\",\"readingValue\":25.7,\"timestamp\":\"2025-06-02T18:45:00\"}"
+-d "{\"sensorId\":\"sensor-01\",\"readingValue\":25.7,\"timestamp\":\"2025-09-25T14:00:00\"}"
 ```
 
-#### GET todas
+### Buscar todas
 ```bash
 curl http://localhost:8080/api/readings
 ```
 
-#### GET por sensorId
+### Buscar por sensor
 ```bash
 curl http://localhost:8080/api/readings/sensor-01
 ```
 
 ---
 
-### 🌐 CORS
-O CORS está liberado para consumo pelo frontend.
+## 🔐 CORS
 
+O backend possui **CORS habilitado** para que o app frontend React Native possa consumir a API mesmo hospedado em outra origem.
 
+---
 
+## 🔗 Integração com Frontend
+
+Para integrar o backend com o app mobile:
+
+1. Certifique-se de que o backend esteja rodando em `http://localhost:8080` (ou a URL configurada).
+2. No app frontend, acesse a tela **Configurações** e informe a URL da API, por exemplo:
+   ```
+   http://10.0.2.2:8080/api  # Emulador Android
+   http://localhost:8080/api  # Rodando em navegador
+   ```
+
+---
+
+## 📝 Observações
+
+- Banco de dados persiste entre execuções no modo file.
+- CORS configurado via `@CrossOrigin` no controller.
+- O backend pode ser acessado pelo frontend após definir a URL correta.
+
+---
